@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiranex Secure Login</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bcryptjs/2.4.3/bcrypt.min.js" integrity="sha512-+XfDz3PcpB39BxjT7naVnP2SvNPfN27Mz5DcW+3fSMJxObhgnK+eUIuDu7ju1Xv02FtP7rwajklFQ4wC4thW5g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Thiranex Secure Login</h1>
+    <div id="message" class="message"></div>
+
+    <div id="auth-section" class="auth-section">
+      <div class="tabs">
+        <button id="show-login" class="tab active">Login</button>
+        <button id="show-register" class="tab">Register</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" autocomplete="username" required />
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required minlength="8" />
+        <button type="submit">Login</button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <label for="register-email">Email</label>
+        <input id="register-email" type="email" autocomplete="username" required />
+        <label for="register-password">Password</label>
+        <input id="register-password" type="password" autocomplete="new-password" required minlength="8" />
+        <label for="register-confirm">Confirm Password</label>
+        <input id="register-confirm" type="password" required minlength="8" />
+        <button type="submit">Register</button>
+      </form>
+    </div>
+
+    <div id="app-section" class="app-section hidden">
+      <h2>Welcome, <span id="user-name"></span>!</h2>
+      <p>You are now logged in to the static Thiranex demo app.</p>
+      <button id="logout-btn" class="logout-button">Logout</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
